@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Beauty Svit · návrh webu (koncept)</title>
+<meta name="description" content="Koncept webu pre salón Beauty Svit v Petržalke. Nie je to oficiálna stránka salónu.">
+<style>
+  :root{
+    --bg:#f8f6f1; --card:#fffefb; --ink:#1b2a2b; --muted:#6c7471; --line:#e4e2d9;
+    --gold:#9c8455; --gold-2:#e6dcc5; --dark:#16363a; --green:#16363a;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  .concept{background:var(--dark);color:#efe4d3;text-align:center;font-size:12px;padding:7px 12px}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;letter-spacing:.3px}
+  .logo i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+          background:var(--green);color:#cbb27e;font:600 14px var(--serif);letter-spacing:.5px}
+  nav{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .right{display:flex;gap:12px;align-items:center}
+  .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff}
+  .lang button{border:0;background:none;font:600 12px var(--sans);padding:5px 9px;border-radius:99px;color:var(--muted);cursor:pointer}
+  .lang button.on{background:var(--dark);color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;
+       padding:14px 24px;border-radius:99px;font-weight:600;font-size:15px;border:1px solid var(--green)}
+  .btn:hover{filter:brightness(.95)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:36px 0 70px}
+  .tag{display:inline-block;font-size:13px;color:var(--gold);border:1px solid var(--gold-2);
+       padding:6px 14px;border-radius:99px;margin-bottom:22px;background:#fff}
+  h1{font-family:var(--serif);font-weight:400;font-size:62px;line-height:1.05;letter-spacing:-1px}
+  h1 em{color:var(--gold);font-style:italic}
+  .lead{font-size:18px;color:var(--muted);margin:22px 0 30px;max-width:500px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+  .facts div{font-size:13px;color:var(--muted)}
+  .facts strong{display:block;font-family:var(--serif);font-size:28px;color:var(--ink);font-weight:400}
+
+  .visual{position:relative;height:520px}
+  .arch{position:absolute;inset:0 40px 0 30px;border-radius:260px 260px 28px 28px;
+        background:
+          radial-gradient(circle at 35% 28%, rgba(230,214,176,.55) 0 15%, transparent 16%),
+          radial-gradient(circle at 68% 64%, rgba(156,132,85,.55) 0 21%, transparent 22%),
+          linear-gradient(165deg,#3d6266 0%,#1f4649 48%,#0f2a2d 100%)}
+  .arch::after{content:"";position:absolute;inset:18px;border-radius:244px 244px 18px 18px;border:1px solid rgba(203,178,126,.6)}
+  .arch span{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:12px;color:#fff;opacity:.85;
+             background:rgba(34,29,25,.35);padding:5px 12px;border-radius:99px;white-space:nowrap}
+  .float{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;
+         padding:16px 18px;box-shadow:0 18px 40px rgba(70,50,25,.12);font-size:14px}
+  .f1{left:0;bottom:84px;width:236px}
+  .f2{right:0;top:56px;width:230px}
+  .f1 b{display:block}
+  .f1 small,.f2 small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+  .stars{color:#c9962f;letter-spacing:2px}
+  .pill{display:inline-block;background:var(--green);color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;margin-top:8px}
+
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  .kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  h2{font-family:var(--serif);font-weight:400;font-size:42px;margin-bottom:12px}
+  .sub{color:var(--muted);font-size:17px;margin-bottom:34px;max-width:640px}
+
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .row:last-child{border:0}
+  .row span:last-child{font-weight:600;white-space:nowrap}
+  .note{margin-top:22px;font-size:14px;color:var(--muted)}
+  .note a{color:var(--gold);font-weight:600}
+
+  .book{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .book ul{list-style:none;color:var(--muted);margin:6px 0 26px}
+  .book li{padding:6px 0}
+  .book li::before{content:"✓  ";color:var(--gold);font-weight:700}
+  .phone{background:var(--dark);border-radius:34px;padding:14px;max-width:330px;margin:0 auto;box-shadow:0 30px 60px rgba(34,29,25,.25)}
+  .screen{background:#fff;border-radius:24px;padding:20px}
+  .screen .t{font-size:12px;color:var(--muted)}
+  .screen .h{font-family:var(--serif);font-size:20px;margin:2px 0 14px}
+  .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;margin-bottom:8px}
+  .opt.on{border-color:var(--gold);background:#f6f1e6}
+  .opt small{color:var(--muted)}
+  .screen .btn{width:100%;justify-content:center;margin-top:8px;padding:12px}
+
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .reviews p{font-family:var(--serif);font-size:19px;margin:10px 0 16px}
+  .who{font-size:13px;color:var(--muted)}
+
+  .visit{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+  .map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:320px;background:#efe7db}
+  .map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+  .hours .row{font-size:16px}
+  .contact{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .addr{font-size:15px;color:var(--muted);margin-bottom:14px}
+
+  footer{padding:30px 0 50px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    nav{display:none}
+    .hero,.book,.visit{grid-template-columns:1fr}
+    h1{font-size:42px}
+    .visual{height:380px}
+    .svc,.reviews{grid-template-columns:1fr}
+    h2{font-size:32px}
+    .hdr-btn{display:none}
+    .f2{width:200px}
+    .logo{font-size:20px;white-space:nowrap}
+    .logo i{width:32px;height:32px;font-size:12px}
+    .lang button{padding:5px 7px}
+    .facts{gap:20px}
+    .facts strong{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="concept" data-i="concept">Návrh webu pre Beauty Svit · koncept od Yevhenii Mazurenko · nie je to oficiálna stránka salónu</div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><i>BS</i>Beauty Svit</a>
+    <nav>
+      <a href="#sluzby" data-i="nav1">Služby</a>
+      <a href="#rezervacia" data-i="nav2">Rezervácia</a>
+      <a href="#recenzie" data-i="nav3">Recenzie</a>
+      <a href="#kontakt" data-i="nav4">Kontakt</a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="sk" class="on">SK</button><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button>
+      </div>
+      <a class="btn hdr-btn" href="https://n1389763.alteg.io/" target="_blank" rel="noopener" data-i="book">Rezervovať</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="tag" data-i="tag">Salón krásy · Petržalka, Bratislava</span>
+      <h1 data-i="h1" data-html>Prémiová kvalita <em>bez kompromisov</em></h1>
+      <p class="lead" data-i="lead">Viac ako 20 služieb na jednom mieste: nechty, HydraFacial, laserová epilácia, mikroneedling, ošetrenie pleti, vlasy, mihalnice a permanentný make-up.</p>
+      <div class="cta">
+        <a class="btn" href="https://n1389763.alteg.io/" target="_blank" rel="noopener" data-i="cta1">Rezervovať online →</a>
+        <a class="btn ghost" href="#sluzby" data-i="cta2">Cenník</a>
+      </div>
+      <div class="facts">
+        <div><strong>5,0 ★</strong><span data-i="f1">128 recenzií na Google</span></div>
+        <div><strong>20+</strong><span data-i="f2">služieb</span></div>
+        <div><strong>9–19</strong><span data-i="f3">pondelok – sobota</span></div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="arch"><span data-i="photo">tu budú fotky vašich prác z Instagramu</span></div>
+      <div class="float f2"><div class="stars">★★★★★</div>«Мастер Юлия профессионал своего дела»<small>Svetlana K. · Google</small></div>
+      <div class="float f1"><b data-i="fl1">Rezervácia 24/7</b><small data-i="fl2">Vyberte službu, majstra a čas, bez telefonovania</small><span class="pill" data-i="fl3">Online · 1 minúta</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="sluzby"><div class="wrap">
+  <div class="kicker" data-i="k1">Služby a ceny</div>
+  <h2 data-i="h2a">Cenník na jednom mieste</h2>
+  <p class="sub" data-i="sub1">Výber z vašich aktuálnych cien. Klient vidí cenu skôr, ako zavolá, a rovno si rezervuje termín.</p>
+  <div class="svc">
+    <div class="card"><h3 data-i="c1">Nechty</h3>
+      <div class="row"><span>Manikúra klasická</span><span>30 €</span></div>
+      <div class="row"><span>Japonská manikúra</span><span>35 €</span></div>
+      <div class="row"><span>Manikúra s gél lakom</span><span>50 €</span></div>
+      <div class="row"><span>Pedikúra suchá prístrojová</span><span>45 €</span></div></div>
+    <div class="card"><h3>HydraFacial</h3>
+      <div class="row"><span>Klasické čistenie</span><span>80 €</span></div>
+      <div class="row"><span>+ ultrazvuk</span><span>100 €</span></div>
+      <div class="row"><span>+ kryo + ultrazvuk</span><span>120 €</span></div>
+      <div class="row"><span>Platinum</span><span>150 €</span></div></div>
+    <div class="card"><h3 data-i="c3">Laserová epilácia</h3>
+      <div class="row"><span>BASIC · bikini + podpazušie</span><span>100 €</span></div>
+      <div class="row"><span>MEDIUM · + predkolenie</span><span>150 €</span></div>
+      <div class="row"><span>VIP · + nohy komplet</span><span>250 €</span></div>
+      <div class="row"><span>Celé telo</span><span>350 €</span></div></div>
+    <div class="card"><h3 data-i="c4">Ošetrenie pleti</h3>
+      <div class="row"><span>Ultrazvukové čistenie</span><span>50 €</span></div>
+      <div class="row"><span>Karboxyterapia Double Oxygen</span><span>60 €</span></div>
+      <div class="row"><span>Chemický peeling</span><span>70 €</span></div>
+      <div class="row"><span>Bioenzýmová terapia</span><span>70 €</span></div></div>
+    <div class="card"><h3 data-i="c5">Mikroneedling</h3>
+      <div class="row"><span>Hyaluronic · tvár</span><span>110 €</span></div>
+      <div class="row"><span>Peptide · tvár</span><span>130 €</span></div>
+      <div class="row"><span>Exosomes · tvár</span><span>135 €</span></div>
+      <div class="row"><span>Exosomes · vlasová pokožka</span><span>od 165 €</span></div></div>
+    <div class="card"><h3 data-i="c6">Telo</h3>
+      <div class="row"><span>Detox procedúra (celé telo)</span><span>80 €</span></div>
+      <div class="row"><span>Kryo zábal · nohy</span><span>80 €</span></div>
+      <div class="row"><span>Anticelulitídny zábal · nohy</span><span>100 €</span></div>
+      <div class="row"><span>Balík 5 procedúr</span><span>od 315 €</span></div></div>
+  </div>
+  <p class="note"><span data-i="note">Vlasy, obočie a mihalnice, permanentný make-up a masáže:</span> <a href="https://n1389763.alteg.io/" target="_blank" rel="noopener" data-i="note2">celý cenník v rezervácii →</a></p>
+</div></section>
+
+<section id="rezervacia"><div class="wrap book">
+  <div>
+    <div class="kicker" data-i="k2">Online rezervácia</div>
+    <h2 data-i="h2b">Vaša rezervácia zostáva, len ju bude vidieť viac ľudí</h2>
+    <p class="sub" data-i="sub2">Altegio, ktoré už používate, nemeníme. Web k nemu privedie klientov z Google: tlačidlo „Rezervovať“ je na každej stránke.</p>
+    <ul>
+      <li data-i="li1">Klient nájde salón v Google na vašom vlastnom webe</li>
+      <li data-i="li2">Vidí ceny, služby a fotky prác skôr, ako zavolá</li>
+      <li data-i="li3">Rezervuje si cez váš Altegio jedným klikom</li>
+      <li data-i="li4">Web v slovenčine, ukrajinčine, ruštine aj angličtine</li>
+    </ul>
+    <a class="btn" href="https://n1389763.alteg.io/" target="_blank" rel="noopener" data-i="cta1">Rezervovať online →</a>
+  </div>
+  <div class="phone"><div class="screen">
+    <div class="t">beautysvit · Altegio</div>
+    <div class="h" data-i="ph">Vyberte službu</div>
+    <div class="opt on"><span>HydraFacial klasické<br><small>1 h</small></span><b>80 €</b></div>
+    <div class="opt"><span>Japonská manikúra<br><small>1 h 15 min</small></span><b>35 €</b></div>
+    <div class="opt"><span>Laser BASIC<br><small>1 h</small></span><b>100 €</b></div>
+    <a class="btn" href="https://n1389763.alteg.io/" target="_blank" rel="noopener" data-i="ph2">Pokračovať</a>
+  </div></div>
+</div></section>
+
+<section id="recenzie"><div class="wrap">
+  <div class="kicker" data-i="k3">Recenzie</div>
+  <h2 data-i="h2c">5,0 ★ zo 128 recenzií na Google</h2>
+  <p class="sub" data-i="sub3">Skutočné recenzie vašich klientok. Na webe môžu byť priamo pod cenníkom.</p>
+  <div class="reviews">
+    <div class="card"><div class="stars">★★★★★</div><p>«Маникюр выполнен аккуратно и качественно, форма идеальная»</p><div class="who">Lena O. · Google</div></div>
+    <div class="card"><div class="stars">★★★★★</div><p>«Мастер шикарно привела в порядок волосы. В салоне предложили чай/кофе»</p><div class="who">Polina Y. · Google</div></div>
+    <div class="card"><div class="stars">★★★★★</div><p>«Быстро, аккуратно, не больно. Мастер Юлия профессионал своего дела»</p><div class="who">Svetlana K. · Google</div></div>
+  </div>
+</div></section>
+
+<section id="kontakt"><div class="wrap">
+  <div class="kicker" data-i="k4">Kontakt</div>
+  <h2 data-i="h2d">Petržalka, Krasovského 13</h2>
+  <div class="visit">
+    <div class="map"><iframe title="Mapa" loading="lazy" src="https://www.google.com/maps?q=Beauty+Svit+Krasovsk%C3%A9ho+3742%2F13+Bratislava&output=embed"></iframe></div>
+    <div class="card hours">
+      <p class="addr">Krasovského 3742/13, 851 01 Bratislava – Petržalka</p>
+      <div class="row"><span data-i="d1">Pondelok – Sobota</span><span>9:00 – 19:00</span></div>
+      <div class="row"><span data-i="d2">Nedeľa</span><span data-i="closed">Zatvorené</span></div>
+      <div class="contact">
+        <a class="btn" href="https://n1389763.alteg.io/" target="_blank" rel="noopener" data-i="book">Rezervovať</a>
+        <a class="btn ghost" href="tel:+421907776222">0907 776 222</a>
+        <a class="btn ghost" href="https://www.instagram.com/beautysvit_/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><footer>
+  <span data-i="foot1">Koncept webu pre Beauty Svit. Ceny a recenzie sú prevzaté z verejných zdrojov salónu.</span>
+  <span data-i="foot2">Návrh: Yevhenii Mazurenko · yevhenii-mazurenko.github.io</span>
+</footer></div>
+
+<script>
+const T = {
+  uk: {
+    concept:"Пропозиція сайту для Beauty Svit · концепт від Yevhenii Mazurenko · це не офіційний сайт салону",
+    nav1:"Послуги",nav2:"Запис",nav3:"Відгуки",nav4:"Контакти",book:"Записатися",
+    tag:"Салон краси · Петржалка, Братислава",h1:"Преміальна якість <em>без компромісів</em>",
+    lead:"Понад 20 послуг в одному місці: нігті, HydraFacial, лазерна епіляція, мікронідлінг, догляд за шкірою, волосся, вії та перманентний макіяж.",
+    cta1:"Записатися онлайн →",cta2:"Ціни",f1:"128 відгуків у Google",f2:"послуг",f3:"понеділок – субота",
+    photo:"тут будуть фото ваших робіт з Instagram",fl1:"Запис 24/7",fl2:"Оберіть послугу, майстра й час без дзвінків",fl3:"Онлайн · 1 хвилина",
+    k1:"Послуги та ціни",h2a:"Усі ціни в одному місці",sub1:"Частина ваших актуальних цін. Клієнт бачить ціну ще до дзвінка й одразу бронює час.",
+    c1:"Нігті",c3:"Лазерна епіляція",c4:"Догляд за шкірою",c5:"Мікронідлінг",c6:"Тіло",
+    note:"Волосся, брови й вії, перманентний макіяж і масажі:",note2:"усі ціни в системі запису →",
+    k2:"Онлайн-запис",h2b:"Ваш запис залишається, просто його побачить більше людей",
+    sub2:"Altegio, яким ви вже користуєтеся, не змінюємо. Сайт приведе до нього клієнтів з Google: кнопка «Записатися» є на кожній сторінці.",
+    li1:"Клієнт знаходить салон у Google на вашому власному сайті",li2:"Бачить ціни, послуги й фото робіт ще до дзвінка",li3:"Записується через ваш Altegio в один клік",li4:"Сайт словацькою, українською, російською та англійською",
+    ph:"Оберіть послугу",ph2:"Далі",k3:"Відгуки",h2c:"5,0 ★ зі 128 відгуків у Google",sub3:"Справжні відгуки ваших клієнток. На сайті вони можуть бути одразу під цінами.",
+    k4:"Контакти",h2d:"Петржалка, Krasovského 13",d1:"Понеділок – Субота",d2:"Неділя",closed:"Зачинено",
+    foot1:"Концепт сайту для Beauty Svit. Ціни й відгуки взяті з відкритих джерел салону.",foot2:"Пропозиція: Yevhenii Mazurenko · yevhenii-mazurenko.github.io"
+  },
+  ru: {
+    concept:"Предложение сайта для Beauty Svit · концепт от Yevhenii Mazurenko · это не официальный сайт салона",
+    nav1:"Услуги",nav2:"Запись",nav3:"Отзывы",nav4:"Контакты",book:"Записаться",
+    tag:"Салон красоты · Петржалка, Братислава",h1:"Премиальное качество <em>без компромиссов</em>",
+    lead:"Больше 20 услуг в одном месте: ногти, HydraFacial, лазерная эпиляция, микронидлинг, уход за кожей, волосы, ресницы и перманентный макияж.",
+    cta1:"Записаться онлайн →",cta2:"Цены",f1:"128 отзывов в Google",f2:"услуг",f3:"понедельник – суббота",
+    photo:"здесь будут фото ваших работ из Instagram",fl1:"Запись 24/7",fl2:"Выберите услугу, мастера и время без звонков",fl3:"Онлайн · 1 минута",
+    k1:"Услуги и цены",h2a:"Все цены в одном месте",sub1:"Часть ваших актуальных цен. Клиент видит цену ещё до звонка и сразу бронирует время.",
+    c1:"Ногти",c3:"Лазерная эпиляция",c4:"Уход за кожей",c5:"Микронидлинг",c6:"Тело",
+    note:"Волосы, брови и ресницы, перманентный макияж и массажи:",note2:"все цены в системе записи →",
+    k2:"Онлайн-запись",h2b:"Ваша запись остаётся, просто её увидит больше людей",
+    sub2:"Altegio, которым вы уже пользуетесь, не меняем. Сайт приведёт к нему клиентов из Google: кнопка «Записаться» есть на каждой странице.",
+    li1:"Клиент находит салон в Google на вашем собственном сайте",li2:"Видит цены, услуги и фото работ ещё до звонка",li3:"Записывается через ваш Altegio в один клик",li4:"Сайт на словацком, украинском, русском и английском",
+    ph:"Выберите услугу",ph2:"Далее",k3:"Отзывы",h2c:"5,0 ★ из 128 отзывов в Google",sub3:"Настоящие отзывы ваших клиенток. На сайте они могут стоять прямо под ценами.",
+    k4:"Контакты",h2d:"Петржалка, Krasovského 13",d1:"Понедельник – Суббота",d2:"Воскресенье",closed:"Закрыто",
+    foot1:"Концепт сайта для Beauty Svit. Цены и отзывы взяты из открытых источников салона.",foot2:"Предложение: Yevhenii Mazurenko · yevhenii-mazurenko.github.io"
+  },
+  en: {
+    concept:"Website proposal for Beauty Svit · concept by Yevhenii Mazurenko · not the salon's official site",
+    nav1:"Services",nav2:"Booking",nav3:"Reviews",nav4:"Contact",book:"Book now",
+    tag:"Beauty salon · Petržalka, Bratislava",h1:"Premium quality, <em>no compromises</em>",
+    lead:"20+ services in one place: nails, HydraFacial, laser hair removal, microneedling, skin care, hair, lashes and permanent make-up.",
+    cta1:"Book online →",cta2:"Prices",f1:"128 Google reviews",f2:"services",f3:"Monday – Saturday",
+    photo:"your work photos from Instagram go here",fl1:"Booking 24/7",fl2:"Pick a service, specialist and time, no calls",fl3:"Online · 1 minute",
+    k1:"Services & prices",h2a:"All prices in one place",sub1:"A selection of your current prices. Clients see the price before they call and book straight away.",
+    c1:"Nails",c3:"Laser hair removal",c4:"Skin care",c5:"Microneedling",c6:"Body",
+    note:"Hair, brows & lashes, permanent make-up and massages:",note2:"full price list in booking →",
+    k2:"Online booking",h2b:"Your booking stays, more people just get to see it",
+    sub2:"We keep the Altegio you already use. The website brings clients to it from Google: the Book button is on every page.",
+    li1:"Clients find the salon on Google, on your own website",li2:"They see prices, services and photos before calling",li3:"They book through your Altegio in one click",li4:"Website in Slovak, Ukrainian, Russian and English",
+    ph:"Choose a service",ph2:"Continue",k3:"Reviews",h2c:"5.0 ★ from 128 Google reviews",sub3:"Real reviews from your clients. On the site they can sit right under the prices.",
+    k4:"Contact",h2d:"Petržalka, Krasovského 13",d1:"Monday – Saturday",d2:"Sunday",closed:"Closed",
+    foot1:"Website concept for Beauty Svit. Prices and reviews come from the salon's public pages.",foot2:"Proposal: Yevhenii Mazurenko · yevhenii-mazurenko.github.io"
+  }
+};
+const els = [...document.querySelectorAll('[data-i]')];
+els.forEach(e => e.dataset.sk = e.dataset.html !== undefined ? e.innerHTML : e.textContent);
+function setLang(l){
+  els.forEach(e => {
+    const v = l === 'sk' ? e.dataset.sk : (T[l][e.dataset.i] ?? e.dataset.sk);
+    if (e.dataset.html !== undefined) e.innerHTML = v; else e.textContent = v;
+  });
+  document.documentElement.lang = l === 'uk' ? 'uk' : l;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  history.replaceState(null, '', l === 'sk' ? location.pathname : '#' + l);
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+const start = location.hash.slice(1);
+if (T[start]) setLang(start);
+</script>
+</body>
+</html>

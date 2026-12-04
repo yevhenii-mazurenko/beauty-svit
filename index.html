@@ -6,6 +6,15 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Beauty Svit · návrh webu (koncept)</title>
 <meta name="description" content="Koncept webu pre salón Beauty Svit v Petržalke. Nie je to oficiálna stránka salónu.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yevhenii-mazurenko.github.io/beauty-svit/">
+<meta property="og:title" content="Beauty Svit · návrh webu (koncept)">
+<meta property="og:description" content="Koncept webu pre salón Beauty Svit: cenník, recenzie a online rezervácia. Nie je to oficiálna stránka salónu.">
+<meta property="og:image" content="https://yevhenii-mazurenko.github.io/beauty-svit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
     --bg:#f8f6f1; --card:#fffefb; --ink:#1b2a2b; --muted:#6c7471; --line:#e4e2d9;
@@ -30,6 +39,8 @@
   .right{display:flex;gap:12px;align-items:center}
   .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff}
   .lang button{border:0;background:none;font:600 12px var(--sans);padding:5px 9px;border-radius:99px;color:var(--muted);cursor:pointer}
+  .lang button{position:relative}
+  .lang button::after{content:'';position:absolute;inset:-9px 0}
   .lang button.on{background:var(--dark);color:#fff}
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;
        padding:14px 24px;border-radius:99px;font-weight:600;font-size:15px;border:1px solid var(--green)}
